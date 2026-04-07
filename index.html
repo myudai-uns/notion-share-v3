@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仙台空港 × 大学生｜SNS×イベント年間企画 v3</title>
+<style>
+  :root {
+    --primary: #0a6dc2;
+    --primary-dark: #003d7a;
+    --primary-light: #e8f3fc;
+    --accent: #f59e0b;
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --text: #1a2b3c;
+    --text-sub: #5a6b7c;
+    --border: #e2e8f0;
+    --shadow: 0 4px 20px rgba(10, 40, 80, 0.08);
+    --shadow-lg: 0 10px 40px rgba(10, 40, 80, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: -apple-system, "Yu Gothic", "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-decoration: none; }
+
+  /* ========== Navigation ========== */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 14px 0;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-brand {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .nav-brand span { color: var(--primary); }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  .nav-links a {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  /* ========== Hero ========== */
+  .hero {
+    background: linear-gradient(135deg, #003d7a 0%, #0a6dc2 60%, #2196f3 100%);
+    color: white;
+    padding: 100px 24px 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: "✈";
+    position: absolute;
+    top: 40px;
+    right: 8%;
+    font-size: 180px;
+    opacity: 0.08;
+    transform: rotate(-20deg);
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(120deg, transparent 0%, transparent 40%, rgba(245,158,11,0.4) 40%, rgba(245,158,11,0.4) 95%, transparent 95%);
+  }
+  .hero-sub {
+    font-size: 17px;
+    opacity: 0.9;
+    max-width: 720px;
+    line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+  }
+  .hero-stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== Container ========== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section {
+    padding: 72px 0 24px;
+  }
+  .section-head {
+    margin-bottom: 36px;
+  }
+  .section-num {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 4px 12px;
+    background: var(--primary-light);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-size: 30px;
+    color: var(--primary-dark);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .section-head .lead {
+    margin-top: 14px;
+    color: var(--text-sub);
+    font-size: 16px;
+    max-width: 780px;
+  }
+
+  /* ========== Card ========== */
+  .card {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card + .card { margin-top: 20px; }
+  .card p { color: var(--text); }
+  .card ul { margin: 10px 0 10px 4px; list-style: none; }
+  .card ul li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .card ul li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  /* ========== Grid ========== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 760px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .section-head h2 { font-size: 22px; }
+  }
+
+  /* ========== Target cards ========== */
+  .target-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .target-card:hover { transform: translateY(-4px); }
+  .target-card .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .target-card h4 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .target-card p {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.75;
+  }
+
+  /* ========== Issue cards ========== */
+  .issue-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .issue-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--accent);
+  }
+  .issue-card .label {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .issue-card h4 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin: 4px 0 10px;
+    font-weight: 700;
+  }
+  .issue-card p {
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  /* ========== Flow ========== */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .flow-step .n {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+  .flow-step h5 {
+    font-size: 15px;
+    color: var(--primary-dark);
+    margin: 4px 0 8px;
+    font-weight: 700;
+  }
+  .flow-step p { font-size: 13px; color: var(--text-sub); }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+  }
+  @media (max-width: 760px) {
+    .flow-arrow { transform: rotate(90deg); margin: 0 auto; }
+  }
+
+  /* ========== Initiative (SNS/Event) ========== */
+  .initiative {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .initiative-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .initiative-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .initiative-badge.event { background: var(--accent); }
+  .initiative-head h3 {
+    font-size: 19px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    flex: 1;
+  }
+  .initiative-body h5 {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 16px 0 6px;
+    text-transform: uppercase;
+  }
+  .initiative-body p { font-size: 14px; color: var(--text); }
+  .initiative-body ul { margin: 4px 0 4px 4px; list-style: none; }
+  .initiative-body ul li {
+    padding-left: 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .initiative-body ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    color: var(--primary);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tag {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  /* ========== Facility ========== */
+  .facility-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 22px 26px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+  }
+  .facility-card .no {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .facility-card h4 {
+    display: inline-block;
+    font-size: 16px;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .facility-card p {
+    margin: 10px 0;
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  /* ========== Timeline (calendar) ========== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary), var(--accent));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 4px solid var(--primary);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  .tl-month {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .tl-card .state { font-size: 13.5px; color: var(--text-sub); margin-bottom: 8px; }
+  .tl-card .appeal {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+  .tl-card ul { list-style: none; }
+  .tl-card ul li {
+    padding-left: 18px;
+    position: relative;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .tl-card ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    color: var(--primary);
+  }
+
+  /* ========== Highlight box ========== */
+  .highlight-box {
+    background: linear-gradient(135deg, #003d7a 0%, #0a6dc2 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow-lg);
+    margin: 20px 0;
+  }
+  .highlight-box h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .highlight-box p {
+    opacity: 0.95;
+    line-height: 1.9;
+  }
+
+  /* ========== Strength ========== */
+  .strength-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 760px) {
+    .strength-list { grid-template-columns: 1fr; }
+  }
+  .strength-item {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .strength-item .mark {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .strength-item h5 {
+    font-size: 14px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .strength-item p { font-size: 13px; color: var(--text-sub); }
+
+  /* ========== Image ========== */
+  .figure {
+    margin: 24px 0 8px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .figure figcaption {
+    padding: 10px 18px;
+    font-size: 12px;
+    color: var(--text-sub);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .figure.banner {
+    margin: -60px auto 40px;
+    max-width: 1100px;
+    position: relative;
+    z-index: 2;
+  }
+  .figure.banner img {
+    max-height: 380px;
+    object-fit: cover;
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .fig-grid .figure { margin: 0; }
+  .fig-grid .figure img { height: 220px; object-fit: cover; }
+  @media (max-width: 760px) {
+    .fig-grid { grid-template-columns: 1fr; }
+    .figure.banner { margin: -30px 16px 30px; }
+  }
+
+  /* ========== Footer ========== */
+  footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    padding: 40px 24px;
+    margin-top: 80px;
+    font-size: 13px;
+  }
+  footer .brand {
+    font-size: 16px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  /* ========== v2 additions ========== */
+  .insight {
+    background: linear-gradient(135deg, #fff8ed 0%, #fff 100%);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin: 18px 0;
+    box-shadow: var(--shadow);
+  }
+  .insight .label {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .insight h4 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+  .insight p { font-size: 14px; color: var(--text); }
+
+  .voice {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px 20px 50px;
+    box-shadow: var(--shadow);
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .voice::before {
+    content: "\201C";
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    font-size: 60px;
+    color: var(--primary-light);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .voice p { font-size: 14px; color: var(--text); font-style: italic; }
+  .voice .src {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-sub);
+    font-style: normal;
+  }
+
+  .vs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 20px 0;
+  }
+  .vs .col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .vs .col.bad { border-top: 4px solid #d04848; }
+  .vs .col.good { border-top: 4px solid #2a8f5e; }
+  .vs .col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .vs .col.bad h5 { color: #d04848; }
+  .vs .col.good h5 { color: #2a8f5e; }
+  .vs .col p { font-size: 14px; color: var(--text); }
+  .vs .arrow {
+    font-size: 24px;
+    color: var(--primary);
+    font-weight: 800;
+  }
+  @media (max-width: 760px) {
+    .vs { grid-template-columns: 1fr; }
+    .vs .arrow { transform: rotate(90deg); margin: 0 auto; }
+  }
+
+  .event-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 110px 90px;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    align-items: center;
+  }
+  .event-row .name { font-weight: 700; color: var(--primary-dark); font-size: 14px; }
+  .event-row .name small { display: block; color: var(--text-sub); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .event-row .desc { font-size: 12.5px; color: var(--text-sub); }
+  .event-row .meta { font-size: 12px; color: var(--primary); font-weight: 600; text-align: center; }
+  .event-row .meta small { display: block; color: var(--text-sub); font-weight: 400; font-size: 10px; margin-top: 2px; }
+  @media (max-width: 760px) {
+    .event-row { grid-template-columns: 1fr; }
+    .event-row .meta { text-align: left; }
+  }
+
+  .core-box {
+    background: linear-gradient(135deg, #003d7a 0%, #0a6dc2 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow-lg);
+    margin: 24px 0;
+  }
+  .core-box .label {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .core-box h3 { font-size: 24px; line-height: 1.55; margin-bottom: 14px; }
+  .core-box .accent { color: var(--accent); font-weight: 800; }
+  .core-box p { opacity: 0.95; font-size: 16px; line-height: 1.85; }
+
+  .three-line {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .three-line .item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  /* v3: Label small, body large */
+  .three-line .item .num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-sub);
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .three-line .item h5 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .three-line .item p {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+  @media (max-width: 760px) { .three-line { grid-template-columns: 1fr; } }
+
+  /* ========== v3 additions ========== */
+  /* Fact / Hypothesis labels */
+  .label-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .label-pill.fact { background: #e7f5ee; color: #1f6e47; border: 1px solid #b6dec8; }
+  .label-pill.hypo { background: #fff4d6; color: #8a5a00; border: 1px solid #f0d68a; }
+  .label-pill.context { background: #e8f3fc; color: #003d7a; border: 1px solid #b9d8f0; }
+
+  .hypo-block {
+    background: #fffaeb;
+    border-left: 5px solid #f0a800;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    box-shadow: var(--shadow);
+  }
+  .hypo-block h5 {
+    font-size: 11px;
+    color: #8a5a00;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .hypo-block p { font-size: 14px; color: var(--text); }
+
+  .fact-block {
+    background: #f1faf5;
+    border-left: 5px solid #2a8f5e;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    box-shadow: var(--shadow);
+  }
+  .fact-block h5 {
+    font-size: 11px;
+    color: #1f6e47;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .fact-block p { font-size: 14px; color: var(--text); }
+  .fact-block .src { display: block; margin-top: 6px; font-size: 11px; color: var(--text-sub); }
+  .fact-block .src a { color: var(--text-sub); text-decoration: underline; }
+
+  /* Citation inline */
+  .cite {
+    font-size: 10.5px;
+    color: var(--text-sub);
+    vertical-align: super;
+  }
+  .cite a { color: var(--text-sub); text-decoration: none; border-bottom: 1px dotted var(--text-sub); }
+
+  /* Source list at bottom of section */
+  .source-list {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: #f3f6fa;
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--text-sub);
+    line-height: 1.7;
+  }
+  .source-list strong { color: var(--primary-dark); }
+  .source-list a { color: var(--primary); }
+
+  /* Quantitative target card with stats */
+  .qtarget {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .qtarget.primary {
+    border-top-color: var(--accent);
+    background: linear-gradient(180deg, #fff8ed 0%, #fff 70%);
+  }
+  .qtarget .head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .qtarget .num {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .qtarget.primary .num { color: var(--accent); }
+  .qtarget h4 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    flex: 1;
+  }
+  .qtarget .def {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .qtarget.primary .def { background: #fff3d6; color: #8a5a00; }
+  .qtarget .stat {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .qtarget.primary .stat { color: var(--accent); }
+  .qtarget .stat-label { font-size: 11px; color: var(--text-sub); margin-bottom: 8px; }
+  .qtarget p { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+  .qtarget .primary-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+  }
+
+  /* Calendar grid (4x3) */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .cal-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cal-cell:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .cal-cell.peak {
+    border-top: 4px solid var(--accent);
+    background: linear-gradient(180deg, #fff8ed 0%, #fff 60%);
+  }
+  .cal-cell .month {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .cal-cell.peak .month { color: var(--accent); }
+  .cal-cell .peak-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .cal-cell .psy {
+    font-size: 11px;
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin: 6px 0 10px;
+    padding: 6px 8px;
+    background: #f5f7fa;
+    border-radius: 5px;
+    border-left: 2px solid var(--primary);
+  }
+  .cal-cell.peak .psy { border-left-color: var(--accent); }
+  .cal-cell .ev {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 700;
+    margin: 4px 0;
+  }
+  .cal-cell .ev::before { content: "📅 "; }
+  .cal-cell .sns {
+    font-size: 11px;
+    color: var(--text);
+    margin: 4px 0;
+    line-height: 1.5;
+  }
+  .cal-cell .sns::before { content: "📱 "; }
+  @media (max-width: 1000px) {
+    .cal-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .cal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Context (JTB) section */
+  .context-card {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+  }
+  .context-card h3 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .context-card p { font-size: 14.5px; color: var(--text); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">✈ 仙台空港 × <span>大学生</span> <span style="font-size:11px; color:var(--accent); font-weight:600;">v3</span></div>
+    <div class="nav-links">
+      <a href="#context">業界課題</a>
+      <a href="#core">企画コア</a>
+      <a href="#hypothesis">仮説</a>
+      <a href="#hurdle">面倒の正体</a>
+      <a href="#target">ターゲット</a>
+      <a href="#sns">SNS施策</a>
+      <a href="#event">イベント施策</a>
+      <a href="#calendar">年間計画</a>
+      <a href="#strength">強み</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">SENDAI AIRPORT × UNIVERSITY STUDENTS / 2026 ・ v3</div>
+    <h1>
+      大学生に、仙台空港を<br>
+      <span class="highlight">"無意識の選択肢"にする年間施策。</span>
+    </h1>
+    <p class="hero-sub">
+      仙台国際空港株式会社は<strong style="color:#fff;">30歳未満の航空券助成キャンペーン</strong>を実施するなど、若年層の取り込みを公的な課題として掲げている。<br>
+      本企画は、その課題に「学生による、学生のための一次情報発信」で応える、SNS×イベントの年間施策である。
+    </p>
+  </div>
+</header>
+
+<figure class="figure banner">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/211028_Sendai_Airport_Sendai_Miyagi_prefecture_Japan01bs.jpg/1280px-211028_Sendai_Airport_Sendai_Miyagi_prefecture_Japan01bs.jpg" alt="仙台空港 空撮" loading="lazy">
+</figure>
+
+<!-- ========== NEW v3: 業界課題 ========== -->
+<section id="context" style="padding-top:24px;">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 00 ／ CONTEXT</div>
+      <h2>仙台空港側の課題認識 ── なぜ「若年層」なのか</h2>
+      <p class="lead">本企画は私たちが勝手に始めたものではない。仙台空港運営側が公に掲げている「若年層取り込み」という課題への応答である。</p>
+    </div>
+
+    <div class="context-card">
+      <h3>仙台空港運営側が掲げる若年層課題（公開情報ベース）</h3>
+      <p><span class="label-pill fact">FACT</span>仙台国際空港株式会社／宮城県は、<strong>「経済的な面からバスや鉄道を主な交通手段としている若者を対象に、仙台空港を利用する機会をつくり、新規航空需要を獲得し、継続した空港利用の定着につなげる」</strong>ことを利用促進事業の目的として明示している。<a href="https://www.pref.miyagi.jp/soshiki/kurin/r6skyup.html" class="cite">[1]</a></p>
+      <p><span class="label-pill fact">FACT</span>具体策として、<strong>30歳未満を対象とした航空券取得費用の一部助成</strong>と、全世代対象のパスポート取得費用の一部助成を毎年実施している。<a href="https://www.pref.miyagi.jp/soshiki/kurin/r6skyup.html" class="cite">[1]</a></p>
+      <p><span class="label-pill fact">FACT</span>仙台空港は2016年7月に民営化され、<strong>国際線利用客数は40%以上の伸び</strong>を記録、2017年度に黒字転換。一方で、<strong>「教育現場のグローバル化に伴う若年層の留学・研修需要への対応」</strong>が今なお戦略課題として明文化されている。<a href="https://ja.wikipedia.org/wiki/%E4%BB%99%E5%8F%B0%E7%A9%BA%E6%B8%AF%E6%B0%91%E5%96%B6%E5%8C%96" class="cite">[2]</a></p>
+      <p><span class="label-pill fact">FACT</span>業界全体としても、日本旅行業協会（JATA）は2024年7月に<strong>「若者の海外旅行離れは国の競争力に関わる問題」</strong>として国に補助・支援策を要望している。<a href="https://www.travelvoice.jp/20240719-155988" class="cite">[3]</a></p>
+      <div class="hypo-block" style="margin-top:18px;">
+        <h5>THEREFORE</h5>
+        <p>「若年層 × 仙台空港」は、すでに業界側で課題化されているテーマである。本企画は、そこに <strong>"学生でしか取りに行けない一次情報と接点"</strong> を加え、既存助成施策の効果を最大化することを狙う。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 0. 企画コア（v3: フォントヒエラルキー修正版） ========== -->
+<section id="core">
+  <div class="container">
+    <div class="core-box">
+      <span class="label">THE CORE / 企画コア</span>
+      <h3>仙台空港を、大学生にとって<span class="accent">"無意識の選択肢"</span>にする年間施策。</h3>
+      <p>SNSで学生のリアルな旅行体験を発信し、イベントで「やってみる」体験を届ける。両軸で「次の長期休みに、仙台空港を使う」が当たり前の選択肢になる状態を年間を通じて作り続ける。</p>
+    </div>
+
+    <div class="three-line">
+      <div class="item">
+        <span class="num">WHAT ／ 何を</span>
+        <h5>学生による一次情報ベースのSNS発信と、学生心理に刺さる体験型イベントを年間で展開する。</h5>
+        <p>v3制作後に予定する学生インタビューで仮説を検証し、結果を発信内容にリアルタイムで反映する。</p>
+      </div>
+      <div class="item">
+        <span class="num">WHY ／ なぜ</span>
+        <h5>仙台空港の若年層獲得は、運営会社・業界団体が公的に掲げる課題である。</h5>
+        <p>既存の助成キャンペーンに「学生による発信」と「学生が集まる場での体験」を組み合わせ、認知から行動までの経路を補完する。</p>
+      </div>
+      <div class="item">
+        <span class="num">HOW ／ どうやって</span>
+        <h5>東北大学生が企画・出演・発信を行い、学生でしか取れない一次情報を起点に施策を組む。</h5>
+        <p>五月祭・大学祭・国際祭など既存の集客イベントに出展し、リーチ可能数と層が事前に読める提案にする。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 1. 仮説（旧 真因） v3 ========== -->
+<section id="hypothesis">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 01</div>
+      <h2>仮説 ── 大学生は「行きたい」のに「行けていない」</h2>
+      <p class="lead">本企画の出発点は仮説である。事実として確認できる二次情報と、これから学生インタビューで検証すべき仮説を、明確に分けて記述する。</p>
+    </div>
+
+    <div class="fact-block">
+      <h5>FACT ／ 確認済み事実</h5>
+      <p>マイナビトラベル「学生旅行白書」によれば、<strong>大学生は1年に1回以上は国内旅行へ行く</strong>のが平均像で、最頻値は大学2年の年2回。3年生では就活準備で減少傾向にある。<span class="label-pill context">CONTEXT</span>つまり「全く行かない」のは少数派だが、「年1回以下に留まる」層は厚い。</p>
+      <span class="src">出典：マイナビトラベル「学生旅行白書」<a href="https://www.kankokeizai.com/">[4]</a></span>
+    </div>
+
+    <div class="fact-block">
+      <h5>FACT ／ 確認済み事実</h5>
+      <p>JTB総研「Z世代の旅行についての考察」では、<strong>コロナ禍以降に成人を迎えたZ世代は、海外旅行については先輩世代から体験談を聞く機会自体が減っており、旅行という選択肢に対する"見聞きする量"が大幅に低下</strong>していることが指摘されている。</p>
+      <span class="src">出典：JTB総合研究所コラム<a href="https://www.tourism.jp/tourism-database/column/2024/10/generation-z-travel/">[5]</a></span>
+    </div>
+
+    <div class="fact-block">
+      <h5>FACT ／ 確認済み事実</h5>
+      <p>国土交通省調査では、<strong>LCC利用者の年齢別構成では20代がトップ</strong>。一方で<strong>LCC未利用者は「安全性」を選定要因に挙げる割合が経験者比12pt高く</strong>、初回利用の心理的障壁が確認されている。</p>
+      <span class="src">出典：国交省／日経<a href="https://www.nikkei.com/article/DGXNASGC3000W_Q3A031C1EE8000/">[6]</a></span>
+    </div>
+
+    <div class="hypo-block">
+      <h5>HYPOTHESIS ／ 検証すべき仮説</h5>
+      <p>上記の事実から、大学生は<strong>「旅行の情報を知らない」のではなく、「情報を取りに行く優先度が、目の前の予定（飲み会・テスト・バイト・サークル）に常に負けている」</strong>状態にあると推定される。<br>
+      ── ただし、これは現時点では仮説であり、東北大生を対象とした<strong>定性インタビュー（n≧10想定）で検証する</strong>。検証結果はSNSコンテンツとイベント設計に直接フィードバックする。</p>
+    </div>
+
+    <div class="source-list">
+      <strong>SOURCES：</strong>
+      [1] 宮城県「令和6年度仙台空港利用促進業務」公募ページ ／
+      [2] Wikipedia「仙台空港民営化」 ／
+      [3] travelvoice「日本旅行業協会、若者の海外旅行離れは『国の競争力に関わる問題』」(2024) ／
+      [4] 観光経済新聞「マイナビトラベル『学生旅行白書』」 ／
+      [5] JTB総合研究所「Z世代の旅行についての考察」(2024) ／
+      [6] 日本経済新聞「LCC利用、20代トップ 国交省調査」
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. 「面倒・難しい」の解像度 ========== -->
+<section id="hurdle">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 02</div>
+      <h2>「面倒・難しい」の解像度 ── 仮説リスト</h2>
+      <p class="lead">以下は施策設計の起点となる仮説リストである。<strong>各項目は学生インタビューで検証する</strong>。検証で外れたものは棄却し、刺さったものをSNS／イベントの中心テーマに昇格させる。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 style="color:var(--primary-dark); margin-bottom:10px;"><span class="label-pill hypo">HYPOTHESIS</span>「難しそう」の候補</h4>
+        <ul>
+          <li>航空券検索画面で「往復／片道」「直行／経由」「受託手荷物」の判断がつかない</li>
+          <li>LCCと大手の違いが価格でしか可視化されず、「何が削られているか」が不安</li>
+          <li>保安検査でモバイルバッテリーが没収される基準を知らない</li>
+          <li>搭乗時刻の何分前に空港に着けば良いか体感として無い</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--primary-dark); margin-bottom:10px;"><span class="label-pill hypo">HYPOTHESIS</span>「面倒くさい」の候補</h4>
+        <ul>
+          <li>同行者の予定がテスト・バイト・サークルで毎週ズレる</li>
+          <li>金額の話を友達にしづらく、予算合意を取るのが心理的に重い</li>
+          <li>クレジットカードを持っていない、または親名義しか使えない（下記FACT参照）</li>
+          <li>旅行のしおり的な準備を誰かがやる必要があるが、誰もやりたがらない</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fact-block" style="margin-top:18px;">
+      <h5>FACT ／ 上記仮説の一部裏付け</h5>
+      <p>大学生のクレジットカード保有率は <strong>63.2〜67%</strong>（日本クレジット協会、まねーぶ調査）。Z世代対象の別調査では約80%との報告もある。<strong>3〜4割の学生は自分名義のクレカを持たず、保有者でも約63%は1枚のみ</strong>。LCCのオンライン予約画面に到達した時点で、決済段階で離脱する蓋然性が高い。</p>
+      <span class="src">出典：まねーぶ調査<a href="https://www.money-book.jp/student_creditcard_research">[7]</a> ／ ペンマーク Z世代実態調査<a href="https://corp.penmark.jp/news/20231017">[8]</a></span>
+    </div>
+
+    <div class="hypo-block" style="margin-top:14px;">
+      <h5>SO WHAT ／ 施策方針</h5>
+      <p>施策は「情報を渡す」のではなく <strong>「学生の代わりに先回りして1ステップ進める」</strong> 方向で設計する。SNSは「先に動いた学生」を見せる場、イベントは「同行者問題・決済問題をその場で解く」場として機能させる。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. ターゲット v3: 定量再定義 ========== -->
+<section id="target">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 03</div>
+      <h2>ターゲット ── 観測可能な指標で4層に分ける</h2>
+      <p class="lead">v2では「意欲の有無」という主観指標で分けていたが、これでは「同じ人を連れて来られない」。v3では <strong>年間旅行回数</strong> という観測可能な指標で再定義する。</p>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="qtarget">
+        <div class="head"><div class="num">①</div><h4>すでに動いている層（旅行好き層）</h4></div>
+        <div class="def">定義：年に <strong>2回以上</strong> 国内または海外旅行をしている</div>
+        <div class="stat">約 27%</div>
+        <div class="stat-label">マイナビ「学生旅行白書」での年2回以上層の概算<a href="https://www.kankokeizai.com/" class="cite">[4]</a></div>
+        <p>すでに自走している層。新規アプローチより「次の行先」を示すコンテンツが有効。SNS01のシリーズが主戦力。</p>
+      </div>
+
+      <div class="qtarget primary">
+        <div class="head"><div class="num">②</div><h4>行きたいが行けていない層 <span class="primary-tag">主ターゲット</span></h4></div>
+        <div class="def">定義：年に <strong>1回以下</strong>（0回ではない）の旅行回数</div>
+        <div class="stat">約 50%</div>
+        <div class="stat-label">大学生母集団の最大ボリューム層（推定）</div>
+        <p><strong>ボリュームが最大かつ、1回を2回に増やすだけで業界KPIに直接効く</strong>ため、本企画の主ターゲットに設定。色を変えているのは「優先順位最上位」を示すため。SNS01・SNS02・イベント全企画の主対象。</p>
+      </div>
+
+      <div class="qtarget">
+        <div class="head"><div class="num">③</div><h4>旅行初心者・不安層</h4></div>
+        <div class="def">定義：年に <strong>0回</strong>（帰省などの定例移動以外、大きな移動なし）</div>
+        <div class="stat">約 15%</div>
+        <div class="stat-label">完全未経験層の概算</div>
+        <p>飛行機未経験で、不安要因が言語化されていない。SECTION02の仮説検証で得た言語をそのまま発信内容に乗せる。</p>
+      </div>
+
+      <div class="qtarget">
+        <div class="head"><div class="num">④</div><h4>留学生・国際志向層</h4></div>
+        <div class="def">定義：国内旅行はしないが、<strong>年1回以上の国際線利用</strong>がある</div>
+        <div class="stat">約 8%</div>
+        <div class="stat-label">東北大留学生比率を参考とした概算</div>
+        <p>国内移動の解像度が低く、仙台空港の存在自体を知らないことも多い。多言語対応＋国際祭出展で接続。</p>
+      </div>
+
+    </div>
+
+    <div class="source-list" style="margin-top:18px;">
+      <strong>NOTE：</strong>各層の%はマイナビ「学生旅行白書」、観光庁「旅行・観光消費動向調査」、東北大学留学生在籍データ等の公開情報をもとにした概算値。<span class="label-pill hypo">PROVISIONAL</span> 確定提案前に、本企画の学生インタビューと併せて再校正する。
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4. SNS施策 ========== -->
+<section id="sns">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 04</div>
+      <h2>SNS施策 ── 学生による一次情報発信</h2>
+      <p class="lead">「情報」ではなく「共感」を運ぶ。社会人マーケが書けない、学生の生活実感をそのまま乗せる。</p>
+    </div>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge">SNS 01</span>
+        <h3>学生の旅行リアル密着連載</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>旅行の優先度が「飲み会・テスト」に負ける構造</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>「テスト前なのに航空券を調べてしまう学生」を密着</li>
+          <li>「飲み会2回我慢したら韓国行けるって本当か」検証</li>
+          <li>「自主休校1日で行ける弾丸日帰り」</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>「自分も同じ状況だった」と思わせ、旅行の優先度を一瞬でも上げる。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">行きたいが動けていない層</span><span class="tag">旅行初心者層</span></div>
+      </div>
+    </div>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge">SNS 02</span>
+        <h3>「面倒・難しい」を1ステップ代行する解説</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>SECTION02で分解した「面倒・難しい」の各論</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>「LCCのこのボタンを押すな」シリーズ（実画面付き）</li>
+          <li>「モバイルバッテリーは没収されない、ただしこの容量だけ」</li>
+          <li>「搭乗◯分前到着で本当に大丈夫だった記録」</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>抽象的な不安を「具体的な手順」に変換し、行動を1段進める。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">旅行初心者・不安層</span><span class="tag">行きたいが動けていない層</span></div>
+      </div>
+    </div>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge">SNS 03</span>
+        <h3>シーン別「あなたの旅」提案コンテンツ</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>「自分にも当てはまる」具体例の不在</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>テスト終わり打ち上げ旅／自主休校1day旅／春休み弾丸海外</li>
+          <li>3万円以内シリーズ（飲み会2回分換算で見せる）</li>
+          <li>留学生による国内おすすめ旅</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>シリーズ化しやすく、年間継続の主戦力になる。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">行きたいが動けていない層</span><span class="tag">留学生</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. イベント施策 ========== -->
+<section id="event">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 05</div>
+      <h2>イベント施策 ──「イベント起点」で出展先を決める</h2>
+      <p class="lead">「ここを借りる」ではなく、「<strong>このイベントに学生が集まるから出展する</strong>」。リーチ可能数と層が読める提案にする。</p>
+    </div>
+
+    <h3 style="font-size:16px; color:var(--primary-dark); margin:24px 0 12px;">出展候補イベント</h3>
+
+    <div class="event-row">
+      <div class="name">東北大学 五月祭<small>5月下旬</small></div>
+      <div class="desc">新入生〜学部生中心の学園祭。来場者の大半が「行きたいが動けていない層」とドンピシャ。テスト前で旅行欲が高まる時期と重なる。</div>
+      <div class="meta">約3万人<small>2日間</small></div>
+      <div class="meta">①②③</div>
+    </div>
+    <div class="event-row">
+      <div class="name">東北大学 大学祭<small>10月末〜11月初旬</small></div>
+      <div class="desc">学部・院生・留学生が混在。後期スタートの「次の長期休暇に何しよう」期と接続でき、年末年始旅行の予約を後押しできる。</div>
+      <div class="meta">約4万人<small>3日間</small></div>
+      <div class="meta">①②④</div>
+    </div>
+    <div class="event-row">
+      <div class="name">東北大学 国際祭<small>秋・冬</small></div>
+      <div class="desc">留学生・国際志向層が能動的に集まる希少な機会。国際線・国内線を「日本を知る入口」として訴求できる。</div>
+      <div class="meta">約2千人<small>1日</small></div>
+      <div class="meta">④</div>
+    </div>
+    <div class="event-row">
+      <div class="name">川内萩ホール 入学・卒業式<small>4月／3月</small></div>
+      <div class="desc">入学・卒業のタイミングは「これからの大学生活でやりたいこと／やれなかったこと」を考える瞬間。旅行欲のスパイク。</div>
+      <div class="meta">数千人<small>1日</small></div>
+      <div class="meta">②</div>
+    </div>
+    <div class="event-row">
+      <div class="name">仙台国際センター 国際イベント<small>通年</small></div>
+      <div class="desc">市民・留学生が混ざる場。大学外への接点拡張に有効。</div>
+      <div class="meta">数百〜千<small>イベント次第</small></div>
+      <div class="meta">④</div>
+    </div>
+
+    <p style="font-size:11px; color:var(--text-sub); margin:6px 0 24px;">※来場規模はイベントごとの公開実績や慣例値を元にした概算。確定提案前に最新公式数値で再確認する。</p>
+
+    <h3 style="font-size:16px; color:var(--primary-dark); margin:32px 0 12px;">ブース企画</h3>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge event">EVENT 01</span>
+        <h3>7kg機内持ち込みパッキング対決</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>「面倒・難しい」の体感的解消／「楽しい記憶」として旅行と空港を結びつける</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>制限時間内に機内持ち込み7kgを最適パッキング、勝者に景品</li>
+          <li>パッキング過程で、機内持ち込み可否品の知識が自然に入る</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>「空港＝難しい」を「空港＝楽しい記憶」に上書きし、SNS二次拡散を生む。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">旅行初心者・不安層</span><span class="tag">行きたいが動けていない層</span></div>
+      </div>
+    </div>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge event">EVENT 02</span>
+        <h3>飲み会換算 旅行費クイズ</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>「旅行は高い」という思い込み／優先度の比較対象が無い</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>「韓国2泊3日は飲み会◯回分？」「沖縄日帰りは◯回分？」をクイズで当てる</li>
+          <li>クイズ後に「次の打ち上げ1回我慢で行ける」と提案</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>学生のリアル消費（飲み会）と旅行を直接比較し、優先度を反転させる。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">行きたいが動けていない層</span></div>
+      </div>
+    </div>
+
+    <div class="initiative">
+      <div class="initiative-head">
+        <span class="initiative-badge event">EVENT 03</span>
+        <h3>同行者マッチング相談ブース</h3>
+      </div>
+      <div class="initiative-body">
+        <h5>解決する課題</h5>
+        <p>「誘う相手がいない／予定が合わない」という"面倒"の最大要因</p>
+        <h5>想定内容</h5>
+        <ul>
+          <li>その場で「行きたい人同士」をつなぐ／日程調整までサポート</li>
+          <li>東北大の旅行経験者が相談員として常駐</li>
+        </ul>
+        <h5>期待効果</h5>
+        <p>学生の最大ハードル「同行者問題」をその場で1ステップ進める。</p>
+        <h5>主対象</h5>
+        <div class="tags"><span class="tag">行きたいが動けていない層</span><span class="tag">留学生</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. 年間カレンダー ========== -->
+<section id="calendar">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 06</div>
+      <h2>年間カレンダー ── 学生心理に同期した発信</h2>
+      <p class="lead">月ごとの学生の心理状態 → そこに刺さる訴求 → 具体施策、を一本でつなぐ。</p>
+    </div>
+
+    <div class="cal-grid">
+
+      <div class="cal-cell">
+        <div class="month">4月</div>
+        <div class="psy">入学・新学期。新生活で旅行は後回し。新入生は「これからの大学生活でやりたいこと」を考える時期。</div>
+        <div class="ev">入学式（川内萩ホール）</div>
+        <div class="sns">SNS：「先輩の旅行体験」を新入生向けに見せる</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">5月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy"><span class="label-pill hypo" style="font-size:8px; padding:1px 6px;">仮説</span>5月病・GW明けの倦怠。約53〜60%が5月病経験ありとの民間調査<a href="https://prtimes.jp/main/html/rd/p/000000034.000055500.html" class="cite">[9]</a></div>
+        <div class="ev">五月祭（東北大）</div>
+        <div class="sns">SNS：「逃げ出したい時に航空券を調べる学生」密着</div>
+        <div class="sns">イベント：五月祭出展（飲み会換算クイズ＋同行者マッチング）</div>
+      </div>
+
+      <div class="cal-cell">
+        <div class="month">6月</div>
+        <div class="psy"><span class="label-pill hypo" style="font-size:8px; padding:1px 6px;">仮説</span>「こなれ感」形成期。授業に慣れ、新しい遊び方が広がる。</div>
+        <div class="sns">SNS：「6月のこなれた大学生の1日」密着動画</div>
+      </div>
+
+      <div class="cal-cell">
+        <div class="month">7月</div>
+        <div class="psy"><span class="label-pill hypo" style="font-size:8px; padding:1px 6px;">仮説</span>前期テスト前。打ち上げ予約ラッシュが起きる時期。テスト前の現実逃避として旅行を調べる現象。</div>
+        <div class="ev">オープンキャンパス（東北大）</div>
+        <div class="sns">SNS：「打ち上げ5件入れる前に、1回旅行に振れ」</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">8月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy">テスト解放後の長期休暇。<strong>最大の旅行需要期</strong>（観光庁・宿泊統計でも8月は年間ピーク）。</div>
+        <div class="sns">SNS：体験連載の主戦場／LCC実体験レポ</div>
+        <div class="sns">イベント：夏の地域イベントへの出展</div>
+      </div>
+
+      <div class="cal-cell">
+        <div class="month">9月</div>
+        <div class="psy">夏休み後半。「結局どこも行けなかった」後悔が始まる時期。後期スタート前の駆け込み需要。</div>
+        <div class="sns">SNS：「夏休みラスト1週間、まだ間に合う旅」</div>
+      </div>
+
+      <div class="cal-cell">
+        <div class="month">10月</div>
+        <div class="psy">後期スタート。「次の長期休暇に何しよう」期。年末年始計画の起点。</div>
+        <div class="ev">秋の学園祭シーズン</div>
+        <div class="sns">SNS：「年末年始の予約はいつまでに取ればいいか」</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">11月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy">大学祭シーズン。学部・院・留学生が一斉に集まる希少な接点期。</div>
+        <div class="ev">東北大 大学祭／国際祭</div>
+        <div class="sns">イベント：大学祭出展（パッキング対決＋飲み会換算クイズ）</div>
+        <div class="sns">イベント：国際祭出展（留学生向け）</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">12月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy">年末年始計画期。<strong>遠方出身者は帰省検討、それ以外は年末年始旅行欲が膨らむ</strong>。航空券予約ピーク。</div>
+        <div class="sns">SNS：年末年始の予約〆切リマインド／帰省＋αプラン</div>
+      </div>
+
+      <div class="cal-cell">
+        <div class="month">1月</div>
+        <div class="psy">後期テスト期間。テスト前の現実逃避としての旅行調べ行動が再出現する仮説。</div>
+        <div class="sns">SNS：「テスト終わったら飛び立つ」予約特集</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">2月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy">後期テスト解放。春休み開始。仙台の寒さで南方憧れがピーク化（仮説）。</div>
+        <div class="sns">SNS：「今からでも間に合う春休み南方旅」直前予約モデル</div>
+        <div class="sns">SNS：初海外向け特集</div>
+      </div>
+
+      <div class="cal-cell peak">
+        <div class="month">3月</div>
+        <div class="peak-tag">PEAK</div>
+        <div class="psy">春休み・卒業シーズン。「結局この春休み何もしなかった」後悔と「卒業旅行」需要。</div>
+        <div class="ev">卒業式（川内萩ホール）</div>
+        <div class="sns">SNS：卒業旅行モデル／旅行仲間マッチング</div>
+        <div class="sns">イベント：卒業式連動企画</div>
+      </div>
+
+    </div>
+
+    <div class="source-list" style="margin-top:18px;">
+      <strong>NOTE：</strong>各月の学生心理メモは、観光庁「旅行・観光消費動向調査」、厚労省「こころの耳」5月病コラム、民間5月病調査<a href="https://prtimes.jp/main/html/rd/p/000000034.000055500.html">[9]</a>、JTB総研Z世代コラム<a href="https://www.tourism.jp/tourism-database/column/2024/10/generation-z-travel/">[5]</a>等の二次情報をベースとし、<span class="label-pill hypo" style="font-size:9px;">仮説</span>マークの項目は学生インタビューで検証する。
+    </div>
+  </div>
+</section>
+
+<!-- old timeline removed in v3 -->
+<div style="display:none;">
+
+      <div class="tl-item">
+        <div class="tl-month">6 〜 7月</div>
+        <div class="tl-card">
+          <div class="state"><strong>学生心理：</strong>こなれ感が出る時期。自主休校・平日昼飲みなど高校生にはできない遊びが増え、「憧れの大学生像」が形成される。テスト前は飲み屋予約ラッシュ。</div>
+          <div class="appeal">→ 訴求：「憧れの大学生像」に旅行を組み込む。「打ち上げ5件入れるくらいなら、1回旅行に振れ」</div>
+          <ul>
+            <li>SNS：「自主休校1day弾丸旅」「打ち上げ我慢旅」</li>
+            <li>SNS：6月のこなれ感を切り取った大学生密着動画</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-month">8 〜 9月</div>
+        <div class="tl-card">
+          <div class="state"><strong>学生心理：</strong>テスト解放後の長期休暇。最大の旅行欲ピーク。一方で「打ち上げに金が消える」「バイト入れすぎて休めない」というジレンマも最大化。</div>
+          <div class="appeal">→ 訴求：「打ち上げと両立できる短期旅行」「バイト2日休む価値」</div>
+          <ul>
+            <li>SNS：体験連載の主戦場／LCC実体験レポ</li>
+            <li>イベント：オープンキャンパス連動／夏の地域イベントへの出展</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-month">10 〜 12月</div>
+        <div class="tl-card">
+          <div class="state"><strong>学生心理：</strong>大学祭・冬支度・年末年始計画期。遠方出身者は帰省検討、それ以外は「年末年始に何かしたい」という漠然とした欲求が膨らむ。</div>
+          <div class="appeal">→ 訴求：「年末年始に旅行という選択肢を入れる」</div>
+          <ul>
+            <li>SNS：年末年始の予約〆切リマインド／帰省＋αプラン</li>
+            <li>イベント：大学祭出展／国際祭出展</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-month">2 〜 3月</div>
+      </div>
+
+</div>
+<!-- end hidden old timeline -->
+
+<!-- ========== 7. 強み ========== -->
+<section id="strength">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-num">SECTION 07</div>
+      <h2>本企画の強み ── 一次情報と気づき</h2>
+      <p class="lead">社会人が調べて分かる範囲の話では、「よく調べましたね」で終わる。この企画の独自性は、<strong>学生にしか取れない一次情報と、そこから生まれる気づき</strong>にレバレッジをかけている点にある。</p>
+    </div>
+
+    <div class="strength-list">
+      <div class="strength-item">
+        <div class="mark">🎯</div>
+        <h5>学生でしか取れる一次情報</h5>
+        <p>東北大生による定性インタビュー（n≧10想定）で得る生の言葉を、社会人マーケが書けない発信内容として活用する。</p>
+      </div>
+      <div class="strength-item">
+        <div class="mark">📊</div>
+        <h5>仮説と事実を分離した提案</h5>
+        <p>業界・公開統計の二次情報を「FACT」、検証前の推定を「HYPOTHESIS」として明示。提案の信頼性を担保する。</p>
+      </div>
+      <div class="strength-item">
+        <div class="mark">📅</div>
+        <h5>学生の年間サイクルに同期</h5>
+        <p>5月病・テスト前後・大学祭・春休みなど、12ヶ月の学生生活カーブに沿って発信内容を設計する。</p>
+      </div>
+    </div>
+
+    <div class="core-box" style="margin-top:32px;">
+      <span class="label">SUMMARY</span>
+      <h3>仙台空港の若年層獲得は、すでに業界側で課題化されている。<br>本企画はそこに <span class="accent">学生による一次情報と接点</span> を加え、既存施策の効果を最大化する。</h3>
+      <p>SNSで「同じ状況の学生」の姿を見せ、イベントで「次の1ステップ」を一緒に踏む。仮説は学生インタビューで検証し、結果を発信内容にリアルタイムで反映する。学生による、学生のための、年間を通じた仙台空港の自分ごと化施策である。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">✈ 仙台空港 × 大学生 Annual Plan v3</div>
+  <div>SNS × Event Integrated Marketing Proposal / 2026</div>
+</footer>
+
+</body>
+</html>
